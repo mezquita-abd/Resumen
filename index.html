@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قُبّة — مواقيت الصلاة والقرآن في تطبيق واحد بلا إعلانات</title>
+<meta name="description" content="تطبيق قُبّة: مواقيت صلاة دقيقة وقبلة، مصحف بخط عثماني مع التلاوة وبطاقات المعنى والإعراب، أذكار وعدّادات وسنن الجمعة، مكتبة وقفية وإذاعات — بلا إعلانات ولا حسابات.">
+<meta property="og:title" content="قُبّة — رفيق الصلاة والقرآن">
+<meta property="og:description" content="مواقيت، مصحف، أذكار، مكتبة وإذاعات في تطبيق واحد. لا إعلانات، لا حسابات، لا تتبّع.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06251B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#06251B;
+    --emerald:#0A3A2B;
+    --emerald-mid:#0E4B3C;
+    --gold:#C09B3C;
+    --gold-lt:#E2C77F;
+    --cream:#F4EDDD;
+    --cream-2:#EAE0C9;
+    --ink:#10221B;
+    --ink-soft:#42564C;
+    --rule:rgba(10,58,43,.15);
+    --max:1200px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-weight:400;line-height:1.9;font-size:17px;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,.dsp{font-family:Amiri,serif;font-weight:700;letter-spacing:.004em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:11px;margin:0 0 20px;
+    font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(6,37,27,.92);backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(226,199,127,.16);color:#F3EDDD;
+  }
+  .nav-in{
+    max-width:var(--max);margin:0 auto;padding:13px clamp(20px,5vw,56px);
+    display:flex;align-items:center;gap:26px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-family:Amiri,serif;font-size:1.42rem;font-weight:700;color:#FBF6E7}
+  .brand .dome{
+    width:30px;height:30px;flex:none;border-radius:50%;
+    border:1px solid rgba(226,199,127,.55);
+    display:grid;place-items:center;font-size:.9rem;color:var(--gold-lt);
+  }
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.87rem;color:rgba(243,237,221,.72)}
+  .nav ul a:hover{color:var(--gold-lt)}
+  .nav .sp{flex:1}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:12px 22px;border-radius:2px;font-weight:500;font-size:.92rem;
+    border:1px solid transparent;transition:transform .18s ease,background .18s ease,border-color .18s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-gold{background:var(--gold-lt);color:#06251B}
+  .btn-gold:hover{background:#F0DCA2}
+  .btn-ghost{border-color:rgba(243,237,221,.28);color:#F3EDDD}
+  .btn-ghost:hover{border-color:var(--gold-lt);color:var(--gold-lt)}
+  .btn-dark{background:var(--emerald);color:#FBF6E7}
+  .btn-sm{padding:9px 17px;font-size:.85rem}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;color:#F3EDDD;overflow:hidden;
+    background:
+      radial-gradient(90% 70% at 78% 8%,rgba(192,155,60,.20),transparent 60%),
+      radial-gradient(70% 60% at 10% 90%,rgba(14,75,60,.85),transparent 65%),
+      linear-gradient(170deg,#0A3A2B 0%,#06251B 55%,#041B14 100%);
+  }
+  .hero-pattern{
+    position:absolute;inset:0;pointer-events:none;opacity:.22;
+    background-image:
+      radial-gradient(circle at 50% 50%,transparent 0 22px,rgba(226,199,127,.5) 22px 23px,transparent 23px),
+      linear-gradient(rgba(226,199,127,.16) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(226,199,127,.16) 1px,transparent 1px);
+    background-size:92px 92px,92px 92px,92px 92px;
+    mask-image:radial-gradient(80% 80% at 30% 20%,#000,transparent 72%);
+  }
+  .hero-in{
+    position:relative;z-index:2;max-width:var(--max);margin:0 auto;
+    padding:clamp(44px,6vw,84px) clamp(20px,5vw,56px) clamp(56px,7vw,96px);
+    display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,60px);align-items:center;
+  }
+  .hero .eyebrow{color:var(--gold-lt)}
+  .hero h1{
+    font-size:clamp(2.2rem,4.6vw,3.9rem);line-height:1.18;margin:0 0 22px;color:#FBF6E7;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold-lt);position:relative;white-space:nowrap}
+  .hero h1 em::after{
+    content:"";position:absolute;inset-inline:0;bottom:.02em;height:.32em;
+    background:linear-gradient(90deg,rgba(192,155,60,.32),rgba(192,155,60,.06));z-index:-1;
+  }
+  .hero p.lead{
+    margin:0 0 30px;color:rgba(243,237,221,.80);font-size:clamp(1rem,1.4vw,1.1rem);
+    font-weight:300;max-width:44ch;line-height:1.85;
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.79rem;
+    color:rgba(243,237,221,.55);letter-spacing:.02em;
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta i{width:4px;height:4px;border-radius:50%;background:var(--gold);display:inline-block}
+
+  /* arch-framed phone — signature */
+  .stage{position:relative;display:grid;place-items:center;justify-self:center;width:100%;max-width:380px}
+  .arch{
+    position:relative;width:100%;padding:22px 22px 0;
+    clip-path:polygon(0% 100%,0% 32%,8% 22%,18% 12%,30% 5%,42% 1.2%,50% 0%,58% 1.2%,70% 5%,82% 12%,92% 22%,100% 32%,100% 100%);
+    background:linear-gradient(180deg,rgba(226,199,127,.55),rgba(226,199,127,.12) 40%,rgba(192,155,60,.35));
+    filter:drop-shadow(0 30px 60px rgba(0,0,0,.45));
+  }
+  .arch-in{
+    clip-path:polygon(0% 100%,0% 32.5%,8% 22.6%,18% 12.6%,30% 5.6%,42% 1.8%,50% .6%,58% 1.8%,70% 5.6%,82% 12.6%,92% 22.6%,100% 32.5%,100% 100%);
+    background:linear-gradient(175deg,#0E4B3C,#06251B 55%,#041B14);
+    padding:14px 14px 0;
+  }
+  .phone{
+    position:relative;border-radius:34px 34px 0 0;overflow:hidden;
+    border:1px solid rgba(226,199,127,.28);
+    background:#04140F;
+    box-shadow:0 20px 50px -18px rgba(0,0,0,.8);
+  }
+  .phone::before{
+    content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
+    width:64px;height:5px;border-radius:99px;background:rgba(255,255,255,.14);z-index:3;
+  }
+  .phone img{width:100%;height:auto;display:block}
+  .arch-label{
+    position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+    font-size:.66rem;letter-spacing:.18em;color:rgba(243,237,221,.42);white-space:nowrap;
+  }
+  .glow{position:absolute;inset:auto;width:70%;height:70%;border-radius:50%;filter:blur(60px);background:rgba(192,155,60,.18);z-index:-1}
+
+  /* ---------- section shell ---------- */
+  section{position:relative}
+  .pad{padding:clamp(56px,8vw,104px) 0}
+  .pad-s{padding:clamp(40px,6vw,70px) 0}
+  .band-cream{background:var(--cream)}
+  .band-cream2{background:linear-gradient(180deg,var(--cream),#EFE6D2)}
+  .band-dark{background:var(--night);color:#EFE9D8}
+  .hd{max-width:60ch;margin-bottom:clamp(30px,4vw,46px)}
+  .hd h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.25;margin:0 0 14px;color:var(--emerald)}
+  .band-dark .hd h2{color:#FBF6E7}
+  .hd p{margin:0;color:var(--ink-soft);font-size:1.02rem}
+  .band-dark .hd p{color:rgba(239,233,216,.7)}
+  .hd .eyebrow{color:var(--gold)}
+  .center{margin-inline:auto;text-align:center}
+  .center .eyebrow{justify-content:center}
+
+  /* ---------- manifesto ---------- */
+  .mfr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+  .mfr p{color:var(--ink-soft);margin:0 0 1em}
+  .mfr p:first-child{font-size:1.1rem;color:var(--ink)}
+  .rules{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .rules li{
+    display:grid;grid-template-columns:26px 1fr;gap:12px;
+    padding:15px 0;border-top:1px solid var(--rule);font-size:.95rem;color:var(--ink-soft);
+  }
+  .rules li:first-child{border-top:0;padding-top:0}
+  .rules b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px;font-size:1rem}
+  .mark{font-family:Amiri,serif;font-size:1.15rem;line-height:1.5;text-align:center}
+  .mark.no{color:#A8443C}
+  .mark.yes{color:#2C7A5B}
+
+  /* ---------- features ---------- */
+  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .fcard{background:var(--cream);padding:clamp(22px,2.6vw,32px);position:relative;transition:background .2s ease}
+  .fcard:hover{background:#FBF6E8}
+  .fcard .ico{
+    width:46px;height:46px;margin-bottom:16px;display:grid;place-items:center;
+    border:1px solid rgba(192,155,60,.5);border-radius:50%;color:var(--emerald);
+  }
+  .fcard .ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.4}
+  .fcard h3{margin:0 0 8px;font-size:1.24rem;color:var(--emerald)}
+  .fcard p{margin:0;font-size:.93rem;color:var(--ink-soft);line-height:1.8}
+  .fcard .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+  .fcard .tags span{
+    font-size:.72rem;letter-spacing:.02em;padding:3px 9px;border-radius:99px;
+    background:rgba(10,58,43,.07);color:var(--emerald);border:1px solid rgba(10,58,43,.1);
+  }
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);border-block:1px solid rgba(226,199,127,.22)}
+  .stat{padding:clamp(20px,3vw,30px) 10px;text-align:center;border-inline-start:1px solid rgba(226,199,127,.14)}
+  .stat:first-child{border-inline-start:0}
+  .stat b{display:block;font-family:Amiri,serif;font-size:clamp(1.5rem,2.6vw,2.1rem);color:var(--gold-lt);line-height:1.2;font-weight:700}
+  .stat span{display:block;font-size:.76rem;color:rgba(239,233,216,.6);margin-top:6px;letter-spacing:.03em}
+
+  /* ---------- inside-the-app ---------- */
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+  .shot{
+    border:1px solid var(--rule);background:#FBF7EC;padding:10px;
+    border-radius:3px;box-shadow:0 18px 36px -30px rgba(6,37,27,.6);
+  }
+  .shot img{border-radius:2px}
+  .shot figcaption{font-size:.8rem;color:var(--ink-soft);padding:9px 4px 2px;text-align:center}
+  .note-inline{font-size:.85rem;color:var(--ink-soft);margin-top:18px}
+
+  /* ---------- faq ---------- */
+  .faq{max-width:860px;margin:0 auto}
+  details{border-top:1px solid var(--rule);padding:6px 0}
+  details:last-of-type{border-bottom:1px solid var(--rule)}
+  summary{
+    cursor:pointer;list-style:none;display:flex;gap:16px;align-items:baseline;
+    padding:18px 2px;font-weight:500;font-size:1.03rem;color:var(--ink);
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";margin-inline-start:auto;font-family:Amiri,serif;font-size:1.35rem;
+    color:var(--gold);transition:transform .2s ease;line-height:1;
+  }
+  details[open] summary::after{transform:rotate(45deg)}
+  details[open] summary{color:var(--emerald)}
+  details p{margin:0 0 20px;padding-inline:2px;color:var(--ink-soft);font-size:.96rem;max-width:70ch}
+
+  /* ---------- download ---------- */
+  .dl{
+    position:relative;overflow:hidden;border-radius:4px;color:#F3EDDD;
+    background:
+      radial-gradient(80% 120% at 85% 0%,rgba(192,155,60,.28),transparent 60%),
+      linear-gradient(150deg,#0A3A2B,#06251B);
+    padding:clamp(30px,5vw,58px);
+    display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(24px,4vw,48px);align-items:center;
+    border:1px solid rgba(226,199,127,.25);
+  }
+  .dl::before{
+    content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
+    background-image:radial-gradient(circle at 50% 50%,transparent 0 30px,rgba(226,199,127,.6) 30px 31px,transparent 31px);
+    background-size:120px 120px;
+  }
+  .dl > *{position:relative;z-index:1}
+  .dl h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 12px;color:#FBF6E7}
+  .dl p{margin:0 0 22px;color:rgba(243,237,221,.75);font-size:.98rem;max-width:46ch}
+  .dl-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .dl-facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.86rem;color:rgba(243,237,221,.7)}
+  .dl-facts li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed rgba(226,199,127,.25);padding-bottom:8px}
+  .dl-facts b{color:var(--gold-lt);font-weight:500}
+  .soon{
+    display:inline-flex;align-items:center;gap:8px;font-size:.78rem;
+    color:rgba(243,237,221,.55);margin-top:12px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{background:#041B14;color:rgba(239,233,216,.6);padding:clamp(34px,5vw,52px) 0 40px;font-size:.86rem}
+  .foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+  .foot .brand{font-size:1.3rem}
+  .foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+  .foot nav a:hover{color:var(--gold-lt)}
+  .foot .who{margin-top:16px;font-size:.82rem;color:rgba(239,233,216,.45);max-width:52ch;line-height:1.7}
+  .foot .col h4{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;font-weight:600;font-family:"IBM Plex Sans Arabic",sans-serif}
+
+
+  /* hero composed card */
+  .pc{background:linear-gradient(180deg,#0B3A2B,#072A1F);padding:22px 16px 18px;border-radius:30px 30px 0 0}
+  .pc-hd{position:relative;text-align:center;color:#EFE9D8;padding-bottom:16px;border-bottom:1px solid rgba(226,199,127,.18)}
+  .pc-city{display:block;font-size:.62rem;letter-spacing:.12em;color:rgba(239,233,216,.5)}
+  .pc-live{display:inline-block;margin-top:10px;font-size:.6rem;letter-spacing:.14em;color:var(--gold-lt);opacity:.9}
+  .pc-name{font-family:Amiri,serif;font-size:1.55rem;color:#FBF6E7;margin-top:2px}
+  .pc-time{font-family:Amiri,serif;font-size:2.5rem;line-height:1.1;color:var(--gold-lt)}
+  .pc-left{font-size:.68rem;color:rgba(239,233,216,.55)}
+  .pc-bar{height:3px;border-radius:9px;background:rgba(239,233,216,.14);margin:14px 4px 16px;overflow:hidden}
+  .pc-bar span{display:block;height:100%;width:46%;background:linear-gradient(90deg,var(--gold),var(--gold-lt))}
+  .pc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px}
+  .pc-i{text-align:center}
+  .pc-i img{width:42px;height:42px;margin:0 auto 5px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+  .pc-i span{display:block;font-size:.58rem;color:rgba(239,233,216,.62)}
+  /* icon mosaic */
+  .mosaic{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .mos{background:#FBF7EC;display:grid;place-items:center;gap:8px;padding:22px 8px;transition:background .2s}
+  .mos:hover{background:#fff}
+  .mos img{width:52px;height:52px;object-fit:contain}
+  .mos span{font-size:.76rem;color:var(--ink-soft)}
+  .mos-txt{grid-column:span 5;background:linear-gradient(150deg,#0E4B3C,#06251B);padding:26px 18px;text-align:center;border-top:1px solid rgba(226,199,127,.3)}
+  .mos-txt div{font-family:Amiri,serif;font-size:1.35rem;color:#FBF6E7;line-height:1.8}
+  .mos-txt small{font-size:.72rem;color:rgba(239,233,216,.5);letter-spacing:.1em}
+
+  /* reveal */
+
+  @media (max-width:980px){
+    .hero-in{grid-template-columns:1fr;gap:40px}
+    .stage{order:-1;max-width:300px}
+    .fgrid{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .stat:nth-child(4){border-inline-start:0}
+    .mfr{grid-template-columns:1fr}
+    .mosaic{grid-template-columns:repeat(4,1fr)}
+    .mos-txt{grid-column:span 4}
+    .dl{grid-template-columns:1fr}
+    .nav ul{display:none}
+  }
+  @media (max-width:620px){
+    .fgrid{grid-template-columns:1fr}
+    .mosaic{grid-template-columns:repeat(3,1fr)}
+    .mos-txt{grid-column:span 3}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .nav .brand{font-size:1.2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><span class="dome">ق</span> قُبّة</a>
+    <ul>
+      <li><a href="#why">لماذا قُبّة</a></li>
+      <li><a href="#features">ما في التطبيق</a></li>
+      <li><a href="#inside">من داخله</a></li>
+      <li><a href="#faq">أسئلة</a></li>
+      <li><a href="privacy.html">الخصوصية</a></li>
+    </ul>
+    <span class="sp"></span>
+    <a class="btn btn-gold btn-sm" href="#download">حمّل التطبيق</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div>
+      <p class="eyebrow">رفيق الصلاة والقرآن · أندرويد</p>
+      <h1>مواقيتك ومصحفك وأذكارك<br>في تطبيق <em>لا يعرض إعلانًا</em></h1>
+      <p class="lead">قُبّة يجمع مواقيت الصلاة والقبلة، والمصحف بخطه العثماني مع التلاوة وبطاقات المعنى والإعراب، وأذكار اليوم وعدّادات السنن، ومكتبة وقفية وإذاعات — بواجهة عربية صُمّمت أولًا للعربية، وبلا حساب ولا تتبّع.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#download">حمّل قُبّة مجانًا</a>
+        <a class="btn btn-ghost" href="#features">تعرّف على ما فيه</a>
+      </div>
+      <p class="hero-meta">
+        <span><i></i> الإصدار ١٫٠٫٢٧٥</span>
+        <span><i></i> أندرويد ٨٫٠ فأحدث</span>
+        <span><i></i> بلا إعلانات ولا مشتريات</span>
+        <span><i></i> عربي · إنجليزي · إسباني</span>
+      </p>
+    </div>
+    <div class="stage">
+      <span class="glow" aria-hidden="true"></span>
+      <div class="arch" aria-hidden="true">
+        <div class="arch-in">
+          <div class="phone">
+            <div class="pc">
+              <div class="pc-hd">
+                <span class="pc-city">لا هابانا · كوبا</span>
+                <span class="pc-live">الصلاة القادمة</span>
+                <div class="pc-name">الفجر</div>
+                <div class="pc-time">٦:٣٢</div>
+                <div class="pc-left">بقي ٣ س و٤٤ د</div>
+              </div>
+              <div class="pc-bar"><span></span></div>
+              <div class="pc-grid">
+            <div class="pc-i"><img src="assets/quick/quran.png" alt="" width="44" height="44"><span>المصحف</span></div>
+            <div class="pc-i"><img src="assets/quick/qibla.png" alt="" width="44" height="44"><span>القبلة</span></div>
+            <div class="pc-i"><img src="assets/quick/misbaha.png" alt="" width="44" height="44"><span>المسبحة</span></div>
+            <div class="pc-i"><img src="assets/quick/duas.png" alt="" width="44" height="44"><span>الأدعية</span></div>
+            <div class="pc-i"><img src="assets/quick/library.png" alt="" width="44" height="44"><span>المكتبة</span></div>
+            <div class="pc-i"><img src="assets/quick/radio.png" alt="" width="44" height="44"><span>الإذاعات</span></div>
+            <div class="pc-i"><img src="assets/quick/courses.png" alt="" width="44" height="44"><span>الدروس</span></div>
+            <div class="pc-i"><img src="assets/quick/clips.png" alt="" width="44" height="44"><span>مقاطع</span></div>
+            <div class="pc-i"><img src="assets/quick/calendar.png" alt="" width="44" height="44"><span>التقويم</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="arch-label">لوحة الصلاة القادمة وأيقونات الخدمات</span>
+    </div>
+  </div>
+</section>
+
+<section class="pad band-cream" id="why">
+  <div class="wrap">
+    <div class="mfr">
+      <div>
+        <p class="eyebrow" style="color:var(--gold)">لماذا قُبّة</p>
+        <h2 style="font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.25;margin:0 0 22px;color:var(--emerald)">تطبيق واحد، لا يبيعك لأحد</h2>
+        <p>معظم تطبيقات الصلاة مجانية لأنك أنت المنتج: إعلان بين الآيات، وأداة تتبّع تقرأ سلوكك، وحجم تنزيل ضخم لمكتبات لا علاقة لها بالعبادة.</p>
+        <p>بُنيت قُبّة على العكس: لا إعلان واحد، ولا أداة تحليلات، ولا حساب تُسجّله، ولا إذن يُطلب قبل أن تحتاجه الميزة نفسها. وكل حرف تقرأه أو تسبّحه يبقى على جهازك.</p>
+      </div>
+      <ul class="rules">
+        <li><span class="mark no">✕</span><span><b>لا حساب ولا تسجيل</b>لا اسم ولا بريد ولا رقم هاتف. تفتح التطبيق وتستخدمه.</span></li>
+        <li><span class="mark no">✕</span><span><b>لا إعلانات ولا تتبّع</b>صفر شبكات إعلانية، وصفر أدوات تحليلات تراقب ما تفعله.</span></li>
+        <li><span class="mark yes">✓</span><span><b>بياناتك على جهازك</b>عدّاداتك، وموضع قراءتك، وتنزيلاتك، وكل إعداداتك محفوظة محليًا فقط.</span></li>
+        <li><span class="mark yes">✓</span><span><b>الموقع لغرضه فقط</b>إحداثياتك تُستخدم لحساب المواقيت والقبلة، ولا تُرفَق بأي معرّف شخصي.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pad band-cream2" id="features">
+  <div class="wrap">
+    <div class="hd">
+      <p class="eyebrow">ما في التطبيق</p>
+      <h2>ستّة أبواب، لا حشو بينها</h2>
+      <p>كل باب بُني ليُستخدم كل يوم، لا ليُملأ به وصف المتجر.</p>
+    </div>
+    <div class="fgrid">
+      <article class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>مواقيت وقبلة</h3>
+        <p>مواقيت الصلاة بطريقة الحساب التي تختارها، مع تنبيهات دقيقة وأذان حقيقي، وبوصلة قبلة، وتقويم هجري، وإمساكية رمضان، ومواقيت محفوظة تعمل بلا إنترنت.</p>
+        <div class="tags"><span>أذان دقيق</span><span>قبلة</span><span>إمساكية</span></div>
+      </article>
+      <article class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M9 3v18"/></svg></div>
+        <h3>المصحف والتلاوة</h3>
+        <p>مصحف بخط عثماني رسميّ، وتلاوة لكل سورة، وانتقال سريع بالآية، وعلامات مرجعية وختمة، وبطاقتا <b>المعنى</b> و<b>الإعراب</b> لكل آية عند الطلب.</p>
+        <div class="tags"><span>٦٠٤ صفحة</span><span>تلاوة</span><span>معنى وإعراب</span></div>
+      </article>
+      <article class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.3 5.6.6-4.2 3.9 1.2 5.7L12 15.7 6.9 18.5l1.2-5.7L4 8.9l5.6-.6z"/></svg></div>
+        <h3>الأذكار والسنن</h3>
+        <p>أذكار الصباح والمساء والنوم، وعدّاد مسبحة، وورد يومي، وسنن الجمعة ببنودها ونقاطها، مع تذكير هادئ لا يقطع عليك عملك.</p>
+        <div class="tags"><span>مسبحة</span><span>ورد يومي</span><span>سنن الجمعة</span></div>
+      </article>
+      <article class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5H9l1.5 2h7.5A1.5 1.5 0 0 1 19.5 8.5v9A1.5 1.5 0 0 1 18 19H6a1.5 1.5 0 0 1-1.5-1.5z"/></svg></div>
+        <h3>مكتبة وقفية</h3>
+        <p>فهرس كتب وعلوم يرجع إلى مصادرها المنشورة، وتصفّح داخل التطبيق مع عرض المصدر والترخيص، وتنزيل ما تريد قراءته دون إنترنت.</p>
+        <div class="tags"><span>فهرس موسّع</span><span>مصادر موثّقة</span></div>
+      </article>
+      <article class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+        <h3>إذاعات ودروس</h3>
+        <p>إذاعات قرآنية مباشرة تعمل مع شاشة مقفلة، ومقاطع مختارة ودروس تُشغَّل داخل التطبيق، مع تشغيل في الخلفية وإشعار تحكّم.</p>
+        <div class="tags"><span>٤٨ إذاعة</span><span>تشغيل خلفي</span></div>
+      </article>
+      <article class="fcard">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>ويدجتس الشاشة الرئيسية</h3>
+        <p>ودجتس للصلاة القادمة، وآية اليوم، وحديث اليوم، ودعاء اليوم، وتقويم — تتحدّث من نفس بيانات التطبيق، دون فتحه.</p>
+        <div class="tags"><span>صلاة قادمة</span><span>آية وحديث</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band-dark pad-s">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>١١٤</b><span>سورة</span></div>
+      <div class="stat"><b>٦٢٣٦</b><span>آية</span></div>
+      <div class="stat"><b>٦٠٤</b><span>صفحة مصحف</span></div>
+      <div class="stat"><b>٤٨</b><span>إذاعة مباشرة</span></div>
+      <div class="stat"><b>٢٨٠</b><span>دعاء وذكر</span></div>
+      <div class="stat"><b>٠</b><span>إعلانات وتتبّع</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad band-cream" id="inside">
+  <div class="wrap">
+    <div class="hd">
+      <p class="eyebrow">من داخله</p>
+      <h2>واجهة عربية، لا نسخة مترجمة</h2>
+      <p>الاتجاه من اليمين، والأرقام والأسماء بالعربية، والخطوط مختارة للمصحف أولًا. والأيقونات هنا هي نفسها داخل التطبيق، لا رسوم توضيحية جديدة.</p>
+    </div>
+    <div class="mosaic">
+      <div class="mos"><img src="assets/quick/quran.png" alt="أيقونة المصحف"><span>المصحف</span></div>
+      <div class="mos"><img src="assets/quick/qibla.png" alt="أيقونة القبلة"><span>القبلة</span></div>
+      <div class="mos"><img src="assets/quick/misbaha.png" alt="أيقونة الأذكار"><span>المسبحة</span></div>
+      <div class="mos"><img src="assets/quick/duas.png" alt="أيقونة الأدعية"><span>الأدعية</span></div>
+      <div class="mos"><img src="assets/quick/library.png" alt="أيقونة المكتبة"><span>المكتبة</span></div>
+      <div class="mos"><img src="assets/quick/radio.png" alt="أيقونة الإذاعات"><span>الإذاعات</span></div>
+      <div class="mos"><img src="assets/quick/courses.png" alt="أيقونة الدروس"><span>الدروس</span></div>
+      <div class="mos"><img src="assets/quick/clips.png" alt="أيقونة مقاطع"><span>مقاطع</span></div>
+      <div class="mos"><img src="assets/quick/calendar.png" alt="أيقونة التقويم"><span>التقويم</span></div>
+      <div class="mos mos-txt"><div>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div><small>آية اليوم</small></div>
+    </div>
+    <p class="note-inline">هذه أيقونات الخدمات كما هي داخل التطبيق بحجمها الأصلي (٥١٢×٥١٢، بخلفية شفافة)، لا رسوم توضيحية جديدة.</p>
+  </div>
+</section>
+
+<section class="pad band-cream2" id="faq">
+  <div class="wrap">
+    <div class="hd center">
+      <p class="eyebrow">أسئلة تتكرّر</p>
+      <h2>ما يُسأل عنه قبل التثبيت</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>هل التطبيق مجاني فعلًا؟ وأين المقابل؟</summary>
+        <p>مجاني بالكامل: لا إعلانات، ولا اشتراكات، ولا مشتريات داخل التطبيق، ولا نسخة مدفوعة بمزايا مخفية. لا يوجد مقابل — التطبيق عمل شخصي، وتكلفته الحقيقية وقت لا مال.</p>
+      </details>
+      <details>
+        <summary>لماذا يطلب التطبيق إذن الموقع؟ وهل يمكنني رفضه؟</summary>
+        <p>الموقع يُستخدم لأمرين فقط: حساب مواقيت الصلاة، وتحديد اتجاه القبلة. ويمكنك رفضه تمامًا واختيار مدينتك يدويًا من القائمة، فتبقى كل المزايا الأخرى عاملة. التطبيق لا يطلب الموقع في الخلفية ولا يحتفظ بسجل لمواقعك.</p>
+      </details>
+      <details>
+        <summary>الأذان لا يعمل على هاتفي، ما الحل؟</summary>
+        <p>غالبًا السبب ليس التطبيق، بل «موفّر البطارية» عند بعض الشركات التي توقف التطبيقات في الخلفية فتمنع الأذان. يستخدم قُبّة منبّهات النظام الدقيقة ويعيد جدولتها بعد إعادة التشغيل، وفي الإعدادات إرشاد مخصّص لكل شركة لخطوات السماح.</p>
+      </details>
+      <details>
+        <summary>ما الذي يعمل بدون إنترنت؟</summary>
+        <p>مواقيت اليوم المحسوبة، والأذكار والأدعية، والمسبحة والقبلة، والتقويم الهجري، والمصحف الذي فتحته مرة (تُخزَّن صفحاته على جهازك)، والكتب التي نزّلتها. ويحتاج إنترنت: حساب مواقيت موقع جديد، والإذاعات المباشرة، وتنزيل صفحة مصحف لم تُقرأ بعد.</p>
+      </details>
+      <details>
+        <summary>هل حجم التطبيق كبير؟</summary>
+        <p>التنزيل الأولي نحو ٧٩ ميجابايت، وفيه المصحف كاملًا بالخط العثماني. أمّا بقية المحتوى — بعض الكتب والتلاوات والصفحات — فيُجلب عند طلبه فقط ويبقى على جهازك بعدها، فلا تُحمَّل ما لا تستخدمه.</p>
+      </details>
+      <details>
+        <summary>هل يمكنني اختيار أذاني الخاص؟</summary>
+        <p>نعم. تختار ملفًا صوتيًا من جهازك فيُنسَخ إلى مساحة التطبيق ليعمل بعد إعادة التشغيل، ولا يُرفع ولا يُشارَك. وتختار أيضًا نغمة التنبيه بصلاة النبي ﷺ من ثلاثة مقاطع.</p>
+      </details>
+      <details>
+        <summary>أين أجد سياسة الخصوصية؟</summary>
+        <p>منشورة كاملة وبثلاث لغات على صفحة مستقلة: <a href="privacy.html" style="color:var(--emerald);border-bottom:1px solid rgba(10,58,43,.3)">سياسة الخصوصية</a>. وتلخيصها: لا حساب، ولا إعلانات، ولا تتبّع، وبياناتك على جهازك.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="pad band-cream" id="download">
+  <div class="wrap">
+    <div class="dl">
+      <div>
+        <p class="eyebrow" style="color:var(--gold-lt)">التنزيل</p>
+        <h2>ابدأ اليوم، بلا حساب</h2>
+        <p>نزّل قُبّة مباشرة الآن. مجاني بالكامل، بلا إعلانات ولا مشتريات داخلية، ولن يطلب منك بريدًا ولا رقمًا.</p>
+        <div class="dl-actions">
+          <a class="btn btn-gold" id="apkBtn" href="https://www.genspark.ai/second-brain/s/bab24d7a-dfc9-4163-ab57-14eced7ef471/98e56c02-455a-4a05-8b4f-4dede2132d70" rel="noopener">تحميل APK — الإصدار ١٫٠٫٢٧٥</a>
+          <a class="btn btn-ghost" href="privacy.html">سياسة الخصوصية</a>
+        </div>
+        <p class="soon">نسخة Google Play قيد المراجعة — وسيُضاف رابط المتجر هنا فور نشرها.</p>
+      </div>
+      <ul class="dl-facts">
+        <li><span>الإصدار</span><b>١٫٠٫٢٧٥</b></li>
+        <li><span>حجم الحزمة</span><b>٧٨٫٦ م.ب</b></li>
+        <li><span>يتطلب</span><b>أندرويد ٨٫٠+</b></li>
+        <li><span>اللغات</span><b>عربي · إنجليزي · إسباني</b></li>
+        <li><span>الإعلانات</span><b>٠</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><span class="dome">ق</span> قُبّة</a>
+        <p class="who">تطبيق أندرويد للصلاة والقرآن، بُني ليكون رفيقًا يوميًا هادئًا: بلا إعلانات، بلا حسابات، وبلا بيانات تخرج من جهازك إلا ما تحتاجه الميزة نفسها.</p>
+      </div>
+      <div class="col">
+        <h4>التطبيق</h4>
+        <nav>
+          <a href="#why">لماذا قُبّة</a>
+          <a href="#features">ما في التطبيق</a>
+          <a href="#faq">أسئلة</a>
+          <a href="#download">التنزيل</a>
+        </nav>
+      </div>
+      <div class="col">
+        <h4>قانوني</h4>
+        <nav>
+          <a href="privacy.html">سياسة الخصوصية</a>
+          <a href="mailto:appquba@gmail.com">appquba@gmail.com</a>
+        </nav>
+      </div>
+    </div>
+    <p style="margin:34px 0 0;padding-top:20px;border-top:1px solid rgba(226,199,127,.18);font-size:.78rem;color:rgba(239,233,216,.4)">
+      © ٢٠٢٦ قُبّة · معرّف الحزمة com.quran.mezquita.quba · «قُبّة» ليس تابعًا لأي جهة حكومية أو دينية.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
